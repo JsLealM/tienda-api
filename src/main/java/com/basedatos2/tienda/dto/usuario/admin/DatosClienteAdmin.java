@@ -6,7 +6,6 @@ public record DatosClienteAdmin(
         String id,
         String email,
         String usuario,
-        String nombre,
         Boolean estado
 ) {
     public DatosClienteAdmin(Usuario usuario){
@@ -14,7 +13,6 @@ public record DatosClienteAdmin(
                 usuario.getId(),
                 usuario.getEmail(),
                 usuario.getUsuario(),
-                usuario.getNombre(),
                 usuario.getEstado()
         );
     }

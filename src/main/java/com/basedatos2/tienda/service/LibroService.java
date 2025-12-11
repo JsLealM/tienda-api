@@ -80,7 +80,7 @@ public class LibroService {
         return libroRepository.findAll().stream()
                 .filter(libro -> Boolean.TRUE.equals(libro.getEstado()))
                 .filter(libro -> libro.getStock() != null && libro.getPrecio() != null)
-                .filter(libro -> libro.getStock() > 0 && libro.getPrecio() > 0)
+                .filter(libro -> libro.getPrecio() > 0)
                 .map(DatosDetallesLibro::new).toList();
     }
 
@@ -124,7 +124,7 @@ public class LibroService {
         }
         return libroRepository.findByAutoresContaining(autorOptional.get()).stream()
                 .filter(libro -> Boolean.TRUE.equals(libro.getEstado()))
-                .filter(libro -> libro.getStock() > 0 && libro.getPrecio() > 0)
+                .filter(libro -> libro.getPrecio() > 0)
                 .map(DatosDetallesLibro::new).toList();
     }
 
@@ -136,7 +136,7 @@ public class LibroService {
         }
         return libroRepository.findByCategoriasContaining(categoriaOptional.get()).stream()
                 .filter(libro -> Boolean.TRUE.equals(libro.getEstado()))
-                .filter(libro -> libro.getStock() > 0 && libro.getPrecio() >0)
+                .filter(libro -> libro.getPrecio() > 0)
                 .map(DatosDetallesLibro::new).toList();
     }
 
@@ -144,7 +144,7 @@ public class LibroService {
     public List<DatosDetallesLibro> buscarPorTitulo (String nombre){
         return libroRepository.findByTituloContainingIgnoreCase(nombre).stream()
                 .filter(libro -> Boolean.TRUE.equals(libro.getEstado()))
-                .filter(libro -> libro.getStock() > 0 && libro.getPrecio() > 0)
+                .filter(libro -> libro.getPrecio() > 0)
                 .map(DatosDetallesLibro::new).toList();
     }
 
@@ -190,9 +190,15 @@ public class LibroService {
         return new DatosDetallesLibro(libro);
     }
 
-    //Libros Desactivados. ADMIN Y EMPLEADO
+    //Libros Desactivados. ADMIN
     public Page<DatosDetallesLibro> listarLibrosDesactivados(Pageable pageable){
         return libroRepository.findByEstadoFalse(pageable)
+                .map(DatosDetallesLibro::new);
+    }
+
+    //Libros Activados. ADMIN
+    public Page<DatosDetallesLibro> listarLibrosActivados(Pageable pageable){
+        return libroRepository.findByEstadoTrue(pageable)
                 .map(DatosDetallesLibro::new);
     }
 }

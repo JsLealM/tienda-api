@@ -1,6 +1,8 @@
 package com.basedatos2.tienda.model;
 
 
+import com.basedatos2.tienda.model.usuario.DatosRegistroDireccion;
+import com.basedatos2.tienda.model.usuario.Direccion;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,13 +23,19 @@ public class Orden {
     private List<ItemOrden> items;
     private Double total;
     private EstadoOrden estado;
+    private String nombre;
+    private String apellido;
+    private Direccion direccion;
     private LocalDateTime fechaCreacion;
 
-    public Orden(String usuarioID, List<ItemOrden> itemOrdenes, Double total, EstadoOrden estadoOrden, LocalDateTime now) {
+    public Orden(String usuarioID, List<ItemOrden> itemOrdenes, Double total, EstadoOrden estadoOrden, LocalDateTime now, DatosRegistroDireccion datos) {
         this.usuarioID = usuarioID;
+        this.nombre = datos.nombre();
+        this.apellido = datos.apellido();
         this.items = itemOrdenes;
         this.total = total;
         this.estado = estadoOrden;
         this.fechaCreacion = now;
+        this.direccion = new Direccion(datos);
     }
 }

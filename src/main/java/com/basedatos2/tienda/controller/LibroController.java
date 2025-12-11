@@ -85,6 +85,13 @@ public class LibroController {
                                                                         Pageable pageable){
         return ResponseEntity.ok(libroService.listarLibrosDesactivados(pageable));
     }
+    //Listar libros Activados(estado=true). ADMIN
+    @GetMapping("/admin/activados")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<Page<DatosDetallesLibro>> listarActivados(@PageableDefault(size = 10, sort = {"id"})
+                                                                       Pageable pageable){
+        return ResponseEntity.ok(libroService.listarLibrosActivados(pageable));
+    }
     /*##############
       #  CLIENTES  #
       ##############*/

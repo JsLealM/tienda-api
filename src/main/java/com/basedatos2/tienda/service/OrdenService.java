@@ -2,6 +2,7 @@ package com.basedatos2.tienda.service;
 
 import com.basedatos2.tienda.model.*;
 import com.basedatos2.tienda.model.libro.Libro;
+import com.basedatos2.tienda.model.usuario.DatosRegistroDireccion;
 import com.basedatos2.tienda.model.usuario.Usuario;
 import com.basedatos2.tienda.repository.CarritoRepository;
 import com.basedatos2.tienda.repository.LibroRepository;
@@ -23,7 +24,7 @@ public class OrdenService {
     private final CarritoService carritoService;
     private final LibroService libroService;
 
-    public Orden crearOrdenDesdeCarrito(String usuarioID) {
+    public Orden crearOrdenDesdeCarrito(String usuarioID, DatosRegistroDireccion datos) {
         Usuario usuario = usuarioRepository.findById(usuarioID)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         Carrito carrito = carritoRepository.findByUsuarioID(usuarioID)
@@ -46,14 +47,11 @@ public class OrdenService {
         for (ItemCarrito item : carrito.getItems()) {
             Libro libro = libroRepository.findById(item.getLibroID()).get();
             libro.setStock(libro.getStock() - item.getCantidad());
-            if (libro.getStock() == 0) {
-                libroService.desactivarlibro(libro.getId());
-            }
             libroRepository.save(libro);
         }
         List<ItemOrden> itemOrdenes = carrito.getItems().stream()
                 .map(ItemOrden::new).toList();
-        Orden orden = new Orden(usuarioID, itemOrdenes, carrito.getTotal(), EstadoOrden.PENDIENTE, LocalDateTime.now());
+        Orden orden = new Orden(usuarioID, itemOrdenes, carrito.getTotal(), EstadoOrden.PENDIENTE, LocalDateTime.now(), datos);
         ordenRepository.save(orden);
         carrito = carritoService.limpiarCarrito(carrito.getUsuarioID());
         carritoRepository.save(carrito);
@@ -84,6 +82,9 @@ public class OrdenService {
                     .orElseThrow(() -> new RuntimeException("Libro no encontrado"));
 
             libro.setStock(libro.getStock() + item.getCantidad());
+            if (!libro.getEstado() && libro.getStock() > 0) {
+                libroService.activarlibro(libro.getId());
+            }
             libroRepository.save(libro);
         }
         orden.setEstado(EstadoOrden.CANCELADO);

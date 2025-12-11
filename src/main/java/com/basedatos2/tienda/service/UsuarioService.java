@@ -5,6 +5,7 @@ import com.basedatos2.tienda.dto.usuario.DatosLoginSolicitud;
 import com.basedatos2.tienda.dto.usuario.DatosRegistroUsuario;
 import com.basedatos2.tienda.dto.usuario.TokenRespuesta;
 import com.basedatos2.tienda.infrastructure.service.JwtService;
+import com.basedatos2.tienda.model.usuario.DatosRegistroDireccion;
 import com.basedatos2.tienda.model.usuario.Usuario;
 import com.basedatos2.tienda.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;

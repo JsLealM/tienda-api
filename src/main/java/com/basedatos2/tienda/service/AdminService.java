@@ -49,7 +49,7 @@ public class AdminService {
     }
 
     public List<DatosClienteAdmin> listarClientes() {
-        return usuarioRepository.findByRolAndEstadoTrue(RolesUsuario.CLIENTE).stream()
+        return usuarioRepository.findByRol(RolesUsuario.CLIENTE).stream()
                 .map(DatosClienteAdmin::new).toList();
     }
 

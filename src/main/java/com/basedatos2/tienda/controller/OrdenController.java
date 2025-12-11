@@ -1,6 +1,7 @@
 package com.basedatos2.tienda.controller;
 
 import com.basedatos2.tienda.model.Orden;
+import com.basedatos2.tienda.model.usuario.DatosRegistroDireccion;
 import com.basedatos2.tienda.model.usuario.Usuario;
 import com.basedatos2.tienda.service.OrdenService;
 import com.basedatos2.tienda.service.UsuarioService;
@@ -23,19 +24,19 @@ public class OrdenController {
 
     @PostMapping("/crear")
     @PreAuthorize("hasAuthority('CLIENTE')")
-    public ResponseEntity<Orden> crearOrden() {
+    public ResponseEntity<Orden> crearOrden(@RequestBody DatosRegistroDireccion datos) {
         Usuario usuario = usuarioService.getUsuarioAutenticado();
-        return ResponseEntity.ok(ordenService.crearOrdenDesdeCarrito(usuario.getId()));
+        return ResponseEntity.ok(ordenService.crearOrdenDesdeCarrito(usuario.getId(), datos));
     }
 
-    @PostMapping("/confirmarPago/{ordenID}")
+    @PutMapping("/confirmarPago/{ordenID}")
     @PreAuthorize("hasAuthority('CLIENTE')")
     public ResponseEntity<Orden> confirmarPago(@PathVariable String ordenID) {
         Usuario usuario = usuarioService.getUsuarioAutenticado();
         return ResponseEntity.ok(ordenService.confirmarPago(ordenID, usuario.getId()));
     }
 
-    @PostMapping("/cancelar/{ordenID}")
+    @PutMapping("/cancelar/{ordenID}")
     @PreAuthorize("hasAuthority('CLIENTE')")
     public ResponseEntity<Orden> cancelarOrden(@PathVariable String ordenID) {
         Usuario usuario = usuarioService.getUsuarioAutenticado();

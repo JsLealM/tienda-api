@@ -24,4 +24,6 @@ public interface LibroRepository extends MongoRepository<Libro, Long> {
     Optional<Libro> findByCategorias_Id(String categoriaID);
 
     Page<Libro> findByEstadoFalse(Pageable pageable);
+
+    Page<Libro> findByEstadoTrue(Pageable pageable);
 }

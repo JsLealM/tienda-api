@@ -31,7 +31,7 @@ public class AdminController {
 
 
     @PostMapping("/register")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    //@PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<DatosRespuestaAdmin> registrar (@RequestBody @Valid DatosAdmin datos,
                                                            UriComponentsBuilder uriComponentsBuilder){
         DatosRespuestaAdmin datosAdmin = adminService.registrarAdmin(datos);

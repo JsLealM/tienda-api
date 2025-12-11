@@ -26,12 +26,10 @@ public class Usuario implements UserDetails {
     private String usuario;
     private String password;
     private RolesUsuario rol;
-    private String nombre;
-    private String apellido;
-    private String direccion;
     private Boolean estado = true;
 
     public Usuario(DatosAdmin datos) {
+        this.usuario = datos.usuario();
         this.email = datos.email();
         this.rol = RolesUsuario.ADMIN;
     }
@@ -40,9 +38,6 @@ public class Usuario implements UserDetails {
         this.email = datos.email();
         this.usuario = datos.usuario();
         this.rol = RolesUsuario.CLIENTE;
-        this.nombre = datos.nombre();
-        this.apellido = datos.apellido();
-        this.direccion = datos.direccion();
     }
 
     @Override

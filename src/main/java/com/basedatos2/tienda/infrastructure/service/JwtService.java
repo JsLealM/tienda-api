@@ -1,5 +1,6 @@
 package com.basedatos2.tienda.infrastructure.service;
 
+import com.basedatos2.tienda.model.usuario.Usuario;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -21,9 +22,17 @@ public class JwtService {
     private static final long TOKEN_EXPIRATION = 1000 * 60 * 60 * 24;
     private static final long REFRESH_WINDOW = 1000 * 60 * 60 * 24 * 7;
 
-    public String generateToken(UserDetails userDetails){
-        Map<String, Object> claims = Map.of("authorities", userDetails.getAuthorities()
-                .stream().map(GrantedAuthority::getAuthority).toList());
+    public String generateToken(UserDetails userDetails) {
+        String nombreUsuarioReal = "";
+        if (userDetails instanceof Usuario) {
+            nombreUsuarioReal = ((Usuario) userDetails).getUsuario();
+        }
+        Map<String, Object> claims = Map.of(
+                "authorities", userDetails.getAuthorities()
+                        .stream().map(GrantedAuthority::getAuthority).toList(),
+                "usuario", nombreUsuarioReal
+        );
+
         return generateToken(claims, userDetails.getUsername());
     }
 

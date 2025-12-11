@@ -4,14 +4,12 @@ import com.basedatos2.tienda.model.usuario.Usuario;
 
 public record DatosCliente(
         String id,
-        String usuario,
-        String nombre
+        String usuario
 ) {
     public DatosCliente(Usuario cliente) {
         this(
                 cliente.getId(),
-                cliente.getUsuario(),
-                cliente.getNombre()
+                cliente.getUsuario()
         );
     }
 }
